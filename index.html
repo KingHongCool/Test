@@ -2,206 +2,25 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#b3382c">
-  <title>长沙端午三天两夜｜手机行程攻略</title>
-  <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preconnect" href="https://tile.openstreetmap.org">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#a9362b">
+  <title>长沙端午三天两夜｜可操作旅行攻略</title>
   <style>
-    :root {
-      --red: #b3382c;
-      --red-dark: #82271f;
-      --gold: #d5963a;
-      --ink: #271f1b;
-      --muted: #756b64;
-      --paper: #fffaf2;
-      --cream: #f4eadb;
-      --line: #e3d4c3;
-      --white: #fff;
-      --green: #36765b;
-      --blue: #356a8a;
-      --shadow: 0 10px 28px rgba(83, 43, 27, .10);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 2%, rgba(213, 150, 58, .13), transparent 28rem),
-        linear-gradient(180deg, #f7efe3 0, #fffaf2 30rem, #f8f2e9 100%);
-    }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; }
-    .shell { width: min(100%, 760px); margin: 0 auto; padding-bottom: 92px; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 290px;
-      padding: calc(28px + env(safe-area-inset-top)) 22px 28px;
-      color: #fff8ed;
-      background: linear-gradient(145deg, #7d201c 0%, #ad3328 52%, #cc6b35 100%);
-    }
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 50%;
-    }
-    .hero::before { width: 270px; height: 270px; right: -120px; top: -100px; }
-    .hero::after { width: 180px; height: 180px; right: -64px; top: -54px; }
-    .eyebrow { margin: 0 0 9px; font-size: 13px; letter-spacing: .18em; opacity: .82; }
-    h1 { margin: 0; max-width: 560px; font-family: "Songti SC", "STSong", serif; font-size: clamp(34px, 9vw, 54px); line-height: 1.06; letter-spacing: .04em; }
-    .subtitle { margin: 15px 0 22px; color: rgba(255,248,237,.86); font-size: 15px; line-height: 1.65; }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 1; }
-    .hero-card { padding: 13px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 15px; background: rgba(66,13,10,.18); backdrop-filter: blur(8px); }
-    .hero-card small { display: block; margin-bottom: 4px; color: rgba(255,248,237,.68); }
-    .hero-card strong { display: block; font-size: 15px; line-height: 1.45; }
-
-    .day-tabs {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(130,39,31,.12);
-      background: rgba(255,250,242,.92);
-      backdrop-filter: blur(12px);
-    }
-    .day-tab {
-      min-height: 49px;
-      border: 0;
-      border-radius: 13px;
-      color: var(--muted);
-      background: transparent;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .day-tab span { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; }
-    .day-tab.active { color: #fff; background: var(--red); box-shadow: 0 6px 16px rgba(179,56,44,.24); }
-
-    main { padding: 18px 14px 0; }
-    .section { margin-bottom: 20px; }
-    .section-title { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin: 0 3px 12px; }
-    .section-title h2 { margin: 0; font-family: "Songti SC", "STSong", serif; font-size: 24px; }
-    .section-title p { margin: 0; color: var(--muted); font-size: 12px; }
-    .card { border: 1px solid rgba(130,39,31,.09); border-radius: 20px; background: rgba(255,255,255,.84); box-shadow: var(--shadow); }
-
-    .alert {
-      display: grid;
-      grid-template-columns: 40px 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding: 15px;
-      border: 1px solid rgba(213,150,58,.32);
-      border-radius: 17px;
-      background: #fff5dc;
-    }
-    .alert-badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--gold); font-weight: 800; }
-    .alert strong { display: block; margin-bottom: 4px; }
-    .alert p { margin: 0; color: #665645; font-size: 13px; line-height: 1.55; }
-
-    .map-card { overflow: hidden; }
-    #map { height: min(58vh, 460px); min-height: 360px; background: #e7e1d6; }
-    .map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 13px; }
-    .map-summary strong { display: block; font-size: 15px; }
-    .map-summary span { color: var(--muted); font-size: 12px; }
-    .fit-button { flex: 0 0 auto; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; color: var(--red-dark); background: #fff; font-weight: 650; cursor: pointer; }
-    .map-note { padding: 0 13px 13px; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-line { width: 22px; border-top: 3px solid; }
-    .legend-line.metro { border-color: var(--blue); }
-    .legend-line.walk { border-color: var(--green); border-top-style: dashed; }
-    .legend-line.taxi { border-color: var(--red); }
-
-    .numbered-marker { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid #fff; border-radius: 50% 50% 50% 15%; transform: rotate(-45deg); color: #fff; background: var(--red); box-shadow: 0 4px 10px rgba(39,31,27,.25); }
-    .numbered-marker span { transform: rotate(45deg); font-size: 12px; font-weight: 800; }
-    .leaflet-popup-content-wrapper { border-radius: 15px; }
-    .leaflet-popup-content { margin: 13px 15px; min-width: 180px; font-family: inherit; }
-    .popup-time { color: var(--red); font-size: 12px; font-weight: 750; }
-    .popup-title { margin: 3px 0 6px; font-size: 16px; font-weight: 750; }
-    .popup-note { margin-bottom: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .popup-link { display: inline-block; padding: 7px 10px; border-radius: 9px; color: #fff !important; background: var(--red); text-decoration: none; font-size: 12px; font-weight: 650; }
-
-    .timeline { padding: 6px 16px; }
-    .timeline-item { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 17px 0 18px; }
-    .timeline-item:not(:last-child) { border-bottom: 1px solid #eee4d8; }
-    .time { padding-top: 3px; color: var(--red-dark); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .stop-button { width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
-    .stop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .stop-name { margin: 0; font-size: 17px; line-height: 1.35; }
-    .transport { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; color: var(--blue); background: #eaf4f8; font-size: 11px; white-space: nowrap; }
-    .transport.walk { color: var(--green); background: #e9f3ed; }
-    .transport.taxi { color: var(--red-dark); background: #f8e8e2; }
-    .transport.train { color: #725117; background: #f8efd9; }
-    .stop-desc { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .stop-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .mini-link { display: inline-flex; align-items: center; min-height: 34px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--red-dark); background: #fffaf3; text-decoration: none; font-size: 12px; font-weight: 650; }
-
-    .food-grid, .info-grid { display: grid; gap: 10px; }
-    .food-card, .info-card { padding: 15px; }
-    .food-card h3, .info-card h3 { margin: 0 0 7px; font-size: 16px; }
-    .food-card p, .info-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .food-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .tag { padding: 5px 8px; border-radius: 8px; color: #6d4a1c; background: #f7ead1; font-size: 11px; }
-
-    details { overflow: hidden; }
-    summary { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 16px; list-style: none; cursor: pointer; font-weight: 750; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--red); font-size: 22px; font-weight: 400; }
-    details[open] summary::after { content: "−"; }
-    .details-body { padding: 0 16px 16px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .details-body ul { margin: 0; padding-left: 19px; }
-    .details-body li + li { margin-top: 7px; }
-
-    .checklist { padding: 7px 16px; }
-    .check-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 0; border-bottom: 1px solid #eee4d8; }
-    .check-row:last-child { border-bottom: 0; }
-    .check-row input { width: 21px; height: 21px; margin: 0; accent-color: var(--red); }
-    .check-row label { flex: 1; font-size: 14px; line-height: 1.5; }
-    .check-row small { display: block; margin-top: 2px; color: var(--muted); }
-
-    .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: max(10px, env(safe-area-inset-bottom));
-      z-index: 1000;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: min(calc(100% - 24px), 720px);
-      padding: 7px;
-      border: 1px solid rgba(130,39,31,.12);
-      border-radius: 18px;
-      background: rgba(255,250,242,.94);
-      box-shadow: 0 14px 35px rgba(58,30,22,.2);
-      backdrop-filter: blur(13px);
-      transform: translateX(-50%);
-    }
-    .bottom-nav a { padding: 9px 4px; border-radius: 12px; color: var(--muted); text-align: center; text-decoration: none; font-size: 12px; font-weight: 650; }
-    .bottom-nav a:active { color: var(--red); background: #f5e6d8; }
-    footer { padding: 8px 18px 30px; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.6; }
-
-    .no-map { display: grid; place-items: center; height: 100%; padding: 30px; color: var(--muted); text-align: center; line-height: 1.7; }
-    @media (min-width: 620px) {
-      .food-grid, .info-grid { grid-template-columns: 1fr 1fr; }
-      .hero { border-radius: 0 0 28px 28px; }
-      main { padding-inline: 20px; }
-    }
-    @media print {
-      .day-tabs, .bottom-nav, .fit-button { display: none; }
-      .shell { width: 100%; padding: 0; }
-      .hero { min-height: 0; print-color-adjust: exact; }
-      #map { height: 340px; }
-      .card { box-shadow: none; }
-    }
+    :root{--red:#a9362b;--deep:#70251f;--gold:#d69a3d;--ink:#29211d;--muted:#756b64;--paper:#fffaf2;--line:#eadbca;--blue:#2872a6;--green:#33775b;--purple:#795c9f;--shadow:0 10px 28px rgba(87,45,25,.1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:linear-gradient(180deg,#f5eadc,#fffaf2 28rem,#f7f0e7)}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}.shell{width:min(100%,780px);margin:auto;padding-bottom:94px}
+    .hero{position:relative;overflow:hidden;padding:calc(27px + env(safe-area-inset-top)) 20px 26px;color:#fff8ed;background:linear-gradient(145deg,#6e1e19,#aa3429 52%,#cf7438)}.hero:after{content:"";position:absolute;width:270px;height:270px;right:-120px;top:-120px;border:1px solid rgba(255,255,255,.2);border-radius:50%}.eyebrow{margin:0 0 8px;font-size:12px;letter-spacing:.18em;opacity:.8}h1{position:relative;z-index:1;margin:0;font:700 clamp(33px,9vw,54px)/1.08 "Songti SC",serif;letter-spacing:.04em}.subtitle{margin:13px 0 20px;line-height:1.6;opacity:.87}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:9px}.hero-card{padding:12px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(55,10,8,.18);backdrop-filter:blur(8px)}.hero-card small{display:block;margin-bottom:3px;opacity:.68}.hero-card strong{font-size:14px;line-height:1.45}
+    .quickbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 12px;border-bottom:1px solid rgba(112,37,31,.1);background:rgba(255,250,242,.96)}.quickbar button,.quickbar a{min-height:42px;padding:7px 3px;border:1px solid var(--line);border-radius:12px;color:var(--deep);background:#fff;text-align:center;text-decoration:none;font-size:12px;font-weight:700}.day-tabs{position:sticky;top:0;z-index:800;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 11px;background:rgba(255,250,242,.94);backdrop-filter:blur(12px)}.day-tab{min-height:48px;border:0;border-radius:13px;color:var(--muted);background:transparent;font-weight:750}.day-tab span{display:block;margin-top:2px;font-size:10px;font-weight:500}.day-tab.active{color:#fff;background:var(--red);box-shadow:0 6px 16px rgba(169,54,43,.24)}
+    main{padding:17px 13px 0}.section{margin-bottom:21px;scroll-margin-top:76px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:9px;margin:0 3px 11px}.section-title h2{margin:0;font:700 24px/1.2 "Songti SC",serif}.section-title p{margin:0;color:var(--muted);font-size:11px}.card{border:1px solid rgba(112,37,31,.1);border-radius:19px;background:rgba(255,255,255,.88);box-shadow:var(--shadow)}
+    .alert{display:grid;grid-template-columns:39px 1fr;gap:11px;margin-bottom:14px;padding:14px;border:1px solid rgba(214,154,61,.35);border-radius:17px;background:#fff4d9}.alert-badge{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;color:#fff;background:var(--gold);font-weight:900}.alert strong{display:block;margin-bottom:4px}.alert p{margin:0;color:#6e5a43;font-size:13px;line-height:1.55}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:0;border-radius:10px;color:#fff;background:var(--red);text-decoration:none;font-size:12px;font-weight:750;cursor:pointer}.action.secondary{color:var(--deep);background:#f5e6d7}.action.amap{background:#1677ff}.action.dianping{background:#ff6633}.action.xhs{background:#ff2442}.action.official{background:var(--green)}.action.copy{color:var(--deep);border:1px solid var(--line);background:#fff}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+    .route-card{overflow:hidden}.route-head{padding:15px 15px 10px}.route-head strong{display:block;font-size:17px}.route-head span{color:var(--muted);font-size:12px}.route-canvas{position:relative;height:330px;margin:0 12px;border:1px solid #d7e4eb;border-radius:17px;background:linear-gradient(rgba(40,114,166,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(40,114,166,.055) 1px,transparent 1px),#f7fbfd;background-size:25px 25px;overflow:hidden}.route-canvas svg{position:absolute;inset:0;width:100%;height:100%}.route-line{fill:none;stroke:#1677ff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(22,119,255,.16))}.route-stop{position:absolute;width:34px;height:34px;border:3px solid #fff;border-radius:50%;color:#fff;background:var(--red);box-shadow:0 4px 11px rgba(39,31,27,.24);transform:translate(-50%,-50%);font-size:12px;font-weight:900;cursor:pointer}.route-stop.hotel{background:var(--green)}.route-stop.station{background:var(--gold)}.route-label{position:absolute;max-width:94px;padding:4px 6px;border:1px solid #e0d5c8;border-radius:8px;background:rgba(255,255,255,.94);box-shadow:0 3px 9px rgba(40,25,20,.08);transform:translate(-50%,20px);font-size:10px;line-height:1.3;text-align:center;pointer-events:none}.map-state{position:absolute;left:50%;top:14px;z-index:500;max-width:calc(100% - 28px);padding:8px 12px;border-radius:11px;color:#fff;background:rgba(38,30,27,.82);box-shadow:0 4px 12px rgba(0,0,0,.16);transform:translateX(-50%);font-size:11px;text-align:center;pointer-events:none}.map-state.error{background:rgba(128,43,34,.9)}.amap-number{display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50%;color:#fff;background:var(--red);box-shadow:0 3px 9px rgba(0,0,0,.25);font-size:12px;font-weight:900}.amap-number.hotel{background:var(--green)}.amap-number.station{background:var(--gold)}.amap-info{min-width:170px;padding:3px;font-size:12px;line-height:1.55}.amap-info strong{display:block;margin-bottom:3px;font-size:14px}.route-actions{padding:12px 14px}.route-actions p{margin:0 0 9px;color:var(--muted);font-size:11px;line-height:1.55}.leg-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}.leg-strip::-webkit-scrollbar{display:none}.leg-button{flex:0 0 auto;min-height:38px;padding:8px 11px;border:0;border-radius:11px;color:#fff;background:#1677ff;font-size:12px;font-weight:750;white-space:nowrap}.leg-button.route-ok{background:var(--green)}
+    .timeline{padding:5px 15px}.timeline-item{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #eee4d8}.timeline-item:last-child{border-bottom:0}.time{padding-top:3px;color:var(--deep);font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}.stop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.stop-name{margin:0;font-size:16px;line-height:1.4}.transport{flex:none;padding:4px 7px;border-radius:999px;color:var(--blue);background:#e9f4fb;font-size:10px}.transport.walk{color:var(--green);background:#e9f3ed}.transport.taxi{color:var(--deep);background:#f8e7e1}.transport.train{color:#795817;background:#f8efd8}.stop-desc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+    .food-grid,.booking-grid,.pack-grid{display:grid;gap:10px}.food-card,.booking-card{padding:15px}.food-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.food-card h3,.booking-card h3{margin:0;font-size:16px;line-height:1.4}.rank{flex:none;padding:4px 7px;border-radius:8px;color:#7a5117;background:#f7e7c5;font-size:10px}.food-card p,.booking-card p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.6}.menu{margin-top:9px;padding:9px 10px;border-radius:11px;color:#6b4a24;background:#fff6e8;font-size:12px;line-height:1.55}.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.tag{padding:5px 7px;border-radius:8px;color:#65451c;background:#f5e8cf;font-size:10px}
+    .booking-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.status{flex:none;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:800}.status.done{color:#276448;background:#e6f3eb}.status.need{color:#8c3027;background:#fae7e3}.status.check{color:#725117;background:#f7ecd3}.booking-date{margin-top:8px!important;color:var(--deep)!important;font-weight:750}
+    .pack-card{overflow:hidden}.pack-title{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #eee4d8;font-weight:800}.pack-title span{color:var(--muted);font-size:11px;font-weight:500}.checklist{padding:3px 15px}.check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f0e7dc}.check-row:last-child{border-bottom:0}.check-row input{width:21px;height:21px;margin:0;accent-color:var(--red)}.check-row label{flex:1;font-size:13px;line-height:1.5}.check-row small{display:block;color:var(--muted)}
+    details{overflow:hidden}summary{display:flex;align-items:center;justify-content:space-between;min-height:53px;padding:0 15px;list-style:none;cursor:pointer;font-weight:800}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--red);font-size:21px}details[open] summary:after{content:"−"}.details-body{padding:0 15px 15px;color:var(--muted);font-size:13px;line-height:1.7}.details-body ul{margin:0;padding-left:18px}
+    .toast{position:fixed;left:50%;bottom:90px;z-index:2000;padding:10px 15px;border-radius:12px;color:#fff;background:rgba(38,30,27,.92);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;font-size:12px}.toast.show{transform:translate(-50%,0);opacity:1}.bottom-nav{position:fixed;left:50%;bottom:max(9px,env(safe-area-inset-bottom));z-index:1000;display:grid;grid-template-columns:repeat(4,1fr);width:min(calc(100% - 22px),740px);padding:6px;border:1px solid rgba(112,37,31,.12);border-radius:18px;background:rgba(255,250,242,.95);box-shadow:0 14px 35px rgba(58,30,22,.2);backdrop-filter:blur(13px);transform:translateX(-50%)}.bottom-nav a{padding:9px 2px;border-radius:11px;color:var(--muted);text-align:center;text-decoration:none;font-size:11px;font-weight:750}footer{padding:4px 18px 28px;color:var(--muted);text-align:center;font-size:10px;line-height:1.6}
+    @media(min-width:640px){main{padding-inline:20px}.food-grid,.booking-grid,.pack-grid{grid-template-columns:1fr 1fr}.hero{border-radius:0 0 28px 28px}.route-canvas{height:390px}}
   </style>
 </head>
 <body>
@@ -209,367 +28,300 @@
     <header class="hero">
       <p class="eyebrow">2026 DRAGON BOAT FESTIVAL</p>
       <h1>长沙<br>三天两夜</h1>
-      <p class="subtitle">广州出发｜6月18日—20日<br>古城、湘江、书院与马王堆</p>
+      <p class="subtitle">广州出发｜6月18日—20日<br>路线、美食、预约与行李一页搞定</p>
       <div class="hero-grid">
-        <div class="hero-card">
-          <small>去程</small>
-          <strong>G6018<br>12:58—15:11</strong>
-        </div>
-        <div class="hero-card">
-          <small>返程</small>
-          <strong>G413<br>18:08—20:21</strong>
-        </div>
-        <div class="hero-card">
-          <small>住宿</small>
-          <strong>全季酒店<br>国金中心橘子洲店</strong>
-        </div>
-        <div class="hero-card">
-          <small>固定预约</small>
-          <strong>湖南博物院<br>19日 17:00—19:00</strong>
-        </div>
+        <div class="hero-card"><small>去程</small><strong>G6018<br>12:58—15:11</strong></div>
+        <div class="hero-card"><small>返程</small><strong>G413<br>18:08—20:21</strong></div>
+        <div class="hero-card"><small>酒店</small><strong>全季酒店<br>国金中心橘子洲店</strong></div>
+        <div class="hero-card"><small>已预约</small><strong>湖南博物院<br>19日17:00—19:00</strong></div>
       </div>
     </header>
 
+    <div class="quickbar">
+      <a href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%E9%95%BF%E6%B2%99%E5%9B%BD%E9%87%91%E4%B8%AD%E5%BF%83%E6%A9%98%E5%AD%90%E6%B4%B2%E5%BA%97&city=%E9%95%BF%E6%B2%99&view=map&callnative=1" target="_blank">酒店地图</a>
+      <a href="#booking">预约中心</a>
+      <a href="#packing">行李清单</a>
+      <button id="sharePage" type="button">分享攻略</button>
+    </div>
+
     <nav class="day-tabs" aria-label="选择日期">
-      <button class="day-tab active" data-day="day1">第1天<span>6月18日 · 初见长沙</span></button>
-      <button class="day-tab" data-day="day2">第2天<span>6月19日 · 核心景点</span></button>
-      <button class="day-tab" data-day="day3">第3天<span>6月20日 · 老城返程</span></button>
+      <button class="day-tab active" data-day="day1">第1天<span>6月18日 · 夜游</span></button>
+      <button class="day-tab" data-day="day2">第2天<span>6月19日 · 核心</span></button>
+      <button class="day-tab" data-day="day3">第3天<span>6月20日 · 返程</span></button>
     </nav>
 
     <main>
       <section class="section" id="route">
-        <div class="alert" id="dayAlert">
-          <div class="alert-badge">要</div>
-          <div>
-            <strong id="alertTitle">高铁到站后先办理入住</strong>
-            <p id="alertText">端午客流较大，广州南站建议至少提前60分钟到达。</p>
-          </div>
-        </div>
-
-        <div class="section-title">
-          <h2>今日路线</h2>
-          <p>点标记查看详情</p>
-        </div>
-        <div class="card map-card">
-          <div id="map" aria-label="每日路线地图"></div>
-          <div class="map-toolbar">
-            <div class="map-summary">
-              <strong id="mapTitle">抵达与湘江夜游</strong>
-              <span id="mapStats">长沙市内约 7 站</span>
-            </div>
-            <button class="fit-button" id="fitMap" type="button">显示全程</button>
-          </div>
-          <div class="map-note">
-            地图连线用于快速理解行程顺序，地铁换乘、步行入口及实时路况请以高德地图为准。
-            <div class="legend">
-              <span class="legend-item"><i class="legend-line metro"></i>地铁/高铁</span>
-              <span class="legend-item"><i class="legend-line walk"></i>步行</span>
-              <span class="legend-item"><i class="legend-line taxi"></i>打车</span>
-            </div>
-          </div>
+        <div class="alert"><div class="alert-badge">要</div><div><strong id="alertTitle"></strong><p id="alertText"></p></div></div>
+        <div class="section-title"><h2>高德路线控制台</h2><p>每段都能直接导航</p></div>
+        <div class="card route-card">
+          <div class="route-head"><strong id="routeTitle"></strong><span id="routeStats"></span></div>
+          <div class="route-canvas" id="routeCanvas"></div>
+          <div class="route-actions"><p>地图使用高德 JS API 实时规划步行、公交和驾车路线。点击地图编号看站点；下方按钮可直接唤起高德 App 导航。</p><div class="leg-strip" id="legStrip"></div></div>
         </div>
       </section>
 
       <section class="section" id="schedule">
-        <div class="section-title">
-          <h2>时间轴</h2>
-          <p>点击站点可在地图定位</p>
-        </div>
+        <div class="section-title"><h2>行程时间轴</h2><p>闭环路线，尽量少折返</p></div>
         <div class="card timeline" id="timeline"></div>
       </section>
 
       <section class="section" id="food">
-        <div class="section-title">
-          <h2>今日吃什么</h2>
-          <p>两人点菜避免过量</p>
-        </div>
+        <div class="section-title"><h2>美食备选</h2><p>点评、小红书、高德均可打开</p></div>
         <div class="food-grid" id="foodGrid"></div>
       </section>
 
-      <section class="section" id="tips">
-        <div class="section-title">
-          <h2>出发前确认</h2>
-          <p>勾选会保存在手机</p>
-        </div>
-        <div class="card checklist">
-          <div class="check-row">
-            <input id="check-id" type="checkbox" data-save="id-card">
-            <label for="check-id">两人的身份证原件<small>高铁、湖南博物院入场都需要</small></label>
-          </div>
-          <div class="check-row">
-            <input id="check-academy" type="checkbox" data-save="academy-ticket">
-            <label for="check-academy">购买岳麓书院6月19日上午门票<small>端午客流高，建议现在购买</small></label>
-          </div>
-          <div class="check-row">
-            <input id="check-island" type="checkbox" data-save="island-check">
-            <label for="check-island">6月16日查看橘子洲限流/预约规则<small>同步查看观光车票，尽量购买早班</small></label>
-          </div>
-          <div class="check-row">
-            <input id="check-power" type="checkbox" data-save="power-bank">
-            <label for="check-power">充电宝具有清晰3C标识<small>另带折叠伞、防晒、防滑运动鞋</small></label>
-          </div>
-        </div>
+      <section class="section" id="booking">
+        <div class="section-title"><h2>景点预约中心</h2><p>所有预约项集中处理</p></div>
+        <div class="booking-grid" id="bookingGrid"></div>
+      </section>
+
+      <section class="section" id="packing">
+        <div class="section-title"><h2>完整行李清单</h2><p>勾选状态保存在本机</p></div>
+        <div class="pack-grid" id="packGrid"></div>
       </section>
 
       <section class="section">
-        <div class="section-title"><h2>实用信息</h2></div>
-        <div class="info-grid">
-          <details class="card" open>
-            <summary>预约与门票</summary>
-            <div class="details-body">
-              <ul>
-                <li>湖南博物院：已预约，6月19日17:00—19:00，建议16:30到馆。</li>
-                <li>岳麓书院：建议提前3—7天实名购票。</li>
-                <li>橘子洲/岳麓山：节假日规则可能调整，6月16日再次查看官方小程序。</li>
-                <li>杜甫江阁：建议提前1—3天买夜场票；若只看外观和湘江夜景可不入阁。</li>
-              </ul>
-            </div>
-          </details>
-          <details class="card">
-            <summary>交通提示</summary>
-            <div class="details-body">
-              <ul>
-                <li>开通长沙地铁乘车码，2号线连接长沙南、五一广场、湘江中路和橘子洲。</li>
-                <li>端午打车时间可能增加10—20分钟；去博物院和返程均已预留缓冲。</li>
-                <li>6月20日最晚15:45从酒店出发，建议16:40前到长沙南站。</li>
-              </ul>
-            </div>
-          </details>
-          <details class="card">
-            <summary>下雨备选</summary>
-            <div class="details-body">若20日雨势较大，取消潮宗街，把天心阁外景替换为长沙简牍博物馆，再去IFS室内逛街。橘子洲小雨可游，雷暴或暴雨时不要在江边久留。</div>
-          </details>
-          <details class="card">
-            <summary>预算参考</summary>
-            <div class="details-body">除已支付的车票和酒店外，两人餐饮、地铁/打车、门票、观光车及小吃预计准备1200—1800元较宽裕。</div>
-          </details>
-        </div>
+        <div class="section-title"><h2>现场应变</h2></div>
+        <details class="card" open><summary>下雨方案</summary><div class="details-body">6月20日若雨势较大，取消潮宗街，把天心阁外景换成长沙简牍博物馆，再去IFS室内活动。雷暴或暴雨时不要在橘子洲江边久留。</div></details>
+        <details class="card"><summary>用餐排队策略</summary><div class="details-body">每顿准备至少两个备选。大众点评先看实时排队和营业状态，小红书看近期真实图片；网红店排队超过40分钟直接切换，别让排队吞掉固定预约时间。</div></details>
+        <details class="card"><summary>地图使用说明</summary><div class="details-body">本页无需高德API Key。点击蓝色路线按钮会调用高德官方URI；若手机装有高德地图通常会直接唤起App，否则打开高德网页版。实时路线、封路和地铁出口以高德当天结果为准。</div></details>
       </section>
     </main>
-
-    <footer>坐标和时间用于行程规划，营业时间、预约规则及实时导航以景区官方页面和地图应用当天信息为准。</footer>
+    <footer>攻略更新于2026年6月15日。榜单和社交平台内容变化较快，餐厅营业、预约规则、天气及交通请在出发前再次确认。</footer>
   </div>
 
-  <nav class="bottom-nav" aria-label="页面快捷导航">
-    <a href="#route">路线地图</a>
-    <a href="#schedule">时间轴</a>
-    <a href="#tips">出发确认</a>
-  </nav>
+  <nav class="bottom-nav"><a href="#route">路线</a><a href="#food">美食</a><a href="#booking">预约</a><a href="#packing">行李</a></nav>
+  <div class="toast" id="toast"></div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
-    const days = {
-      day1: {
-        title: '抵达与湘江夜游',
-        stats: '长沙市内 7 站｜以步行和地铁为主',
-        alertTitle: '高铁到站后先办理入住',
-        alertText: '广州南站建议11:55前到达；G6018于12:58发车，15:11抵达长沙南。',
-        stops: [
-          { time: '12:58—15:11', name: '广州南 → 长沙南', transport: '高铁', kind: 'train', lat: 28.1464, lng: 113.0638, desc: 'G6018，二等座。出站后前往地铁2号线。', nav: '长沙南站' },
-          { time: '15:30—16:30', name: '长沙南 → 全季酒店', transport: '地铁+步行', kind: 'metro', lat: 28.1901, lng: 112.9716, desc: '2号线至湘江中路站，步行到下河街78号办理入住。', nav: '全季酒店长沙国金中心橘子洲店' },
-          { time: '17:15—18:45', name: '炊烟小炒黄牛肉', transport: '步行', kind: 'walk', lat: 28.1932, lng: 112.9764, desc: '首顿湘菜：小炒黄牛肉、擂辣椒皮蛋和时蔬。排队久可换费大厨。', nav: '炊烟小炒黄牛肉 长沙国金中心' },
-          { time: '18:50—19:40', name: '长沙IFS与黄兴路', transport: '步行', kind: 'walk', lat: 28.1932, lng: 112.9772, desc: '逛IFS与黄兴路步行街；顶楼雕塑视排队情况决定。', nav: '长沙IFS国金中心' },
-          { time: '19:40—21:10', name: '坡子街与火宫殿', transport: '步行', kind: 'walk', lat: 28.1904, lng: 112.9707, desc: '沿途尝臭豆腐、糖油粑粑。超级文和友只拍照，不把排队当主项目。', nav: '长沙坡子街' },
-          { time: '21:15—22:00', name: '杜甫江阁与湘江夜景', transport: '步行', kind: 'walk', lat: 28.1812, lng: 112.9699, desc: '沿湘江风光带散步。已买夜场票可登阁，未买则看外景。', nav: '杜甫江阁' },
-          { time: '22:00—22:15', name: '返回酒店', transport: '步行/打车', kind: 'taxi', lat: 28.1901, lng: 112.9716, desc: '保存体力，早点休息，次日06:50出发。', nav: '全季酒店长沙国金中心橘子洲店' }
+    const AMAP_KEY='84a5d9f218e2a32a96ff27c95a3d636a';
+    const AMAP_SECURITY_CODE='fe95ddf9f7020fe26538ba8014210105';
+    const HOTEL={name:'全季酒店长沙国金中心橘子洲店',lat:28.1901,lng:112.9716,type:'hotel'};
+    const days={
+      day1:{
+        title:'抵达后向南顺游，再沿湘江回酒店',stats:'长沙南 → 酒店 → IFS → 坡子街 → 杜甫江阁 → 酒店',
+        alertTitle:'11:55前到广州南站',alertText:'G6018于12:58发车、15:11到长沙南。晚间路线最终回到酒店，不走回头路。',
+        stops:[
+          {time:'15:11',name:'长沙南站',lat:28.1464,lng:113.0638,type:'station',mode:'bus',transport:'地铁',desc:'出站后乘2号线到湘江中路站。'},
+          {...HOTEL,time:'16:20',mode:'bus',transport:'地铁+步行',desc:'办理入住、放行李，17:00左右再次出发。'},
+          {time:'17:15',name:'长沙IFS / 黄兴路',lat:28.1932,lng:112.9772,mode:'walk',transport:'步行',desc:'在IFS附近选择晚餐，随后向西南逛黄兴路。'},
+          {time:'19:30',name:'坡子街与火宫殿',lat:28.1904,lng:112.9707,mode:'walk',transport:'步行',desc:'小吃浅尝，文和友排队过久只拍照。'},
+          {time:'21:00',name:'杜甫江阁',lat:28.1812,lng:112.9699,mode:'walk',transport:'步行',desc:'看湘江夜景；已购票可入阁。'},
+          {...HOTEL,time:'22:00',mode:'walk',transport:'步行/打车',desc:'沿湘江北返，累了直接打车，早点休息。'}
         ],
-        foods: [
-          { title: '晚餐｜炊烟小炒黄牛肉', text: '推荐小炒黄牛肉、擂辣椒皮蛋、时蔬。两人约160—240元。', tags: ['湘菜', '微辣起步', '17:15用餐'] },
-          { title: '夜间小吃｜坡子街', text: '黑色经典臭豆腐买小份，再分享一份糖油粑粑；别在第一晚一次吃遍。', tags: ['臭豆腐', '糖油粑粑', '茶颜悦色'] }
+        foods:[
+          {name:'炊烟小炒黄牛肉',slot:'晚餐首选',rank:'平台热门',price:'¥80—120/人',review:'连锁店位置方便、翻台较快，招牌菜香辣下饭；节假日仍可能排队。',menu:'小炒黄牛肉＋擂辣椒皮蛋＋清炒时蔬，两人3菜足够。',tags:['IFS附近','湘菜','可微辣']},
+          {name:'费大厨辣椒炒肉',slot:'晚餐备选',rank:'常见榜单店',price:'¥80—120/人',review:'辣椒炒肉锅气足，口味偏重，适合第一次体验湘菜。',menu:'辣椒炒肉＋香芋蒸排骨/皮蛋青椒＋时蔬。',tags:['IFS商圈','排队可查','口味偏辣']},
+          {name:'坛宗剁椒鱼头',slot:'晚餐备选',rank:'游客热门',price:'¥100—160/人',review:'主打剁椒鱼头，仪式感强但分量大，两人不要再点多份硬菜。',menu:'小份鱼头＋面条＋一道青菜，提前确认小份规格。',tags:['剁椒鱼头','适合两人分享']},
+          {name:'黑色经典臭豆腐',slot:'夜间小吃',rank:'长沙小吃',price:'¥10—25/人',review:'外脆内嫩、汤汁偏辣，买小份即可；不同门店排队差异大。',menu:'小份臭豆腐＋共享一份糖油粑粑。',tags:['坡子街','边走边吃']}
         ]
       },
-      day2: {
-        title: '橘子洲、书院与马王堆',
-        stats: '核心景点日｜固定17:00博物院入场',
-        alertTitle: '16:30前抵达湖南博物院',
-        alertText: '预约时段为17:00—19:00，必须携带两人的身份证原件和预约二维码。',
-        stops: [
-          { time: '06:50—07:15', name: '早餐：长沙米粉', transport: '步行', kind: 'walk', lat: 28.1905, lng: 112.9727, desc: '酒店附近吃原汤肉丝粉或牛肉粉，点微辣，避免太油。', nav: '肆姐粉面馆 坡子街' },
-          { time: '07:20—09:35', name: '橘子洲', transport: '地铁+观光车', kind: 'metro', lat: 28.1696, lng: 112.9605, desc: '地铁2号线进洲，优先坐观光车到青年毛泽东艺术雕塑，清晨人少也不太晒。', nav: '橘子洲青年毛泽东艺术雕塑' },
-          { time: '09:40—10:15', name: '前往岳麓书院', transport: '地铁', kind: 'metro', lat: 28.1776, lng: 112.9503, desc: '橘子洲站至溁湾镇，换4号线到湖南大学站，再步行入院。', nav: '岳麓书院' },
-          { time: '10:15—11:50', name: '岳麓书院', transport: '步行', kind: 'walk', lat: 28.1776, lng: 112.9503, desc: '大门、赫曦台、讲堂、御书楼、文庙。不要继续爬岳麓山顶。', nav: '岳麓书院' },
-          { time: '11:50—12:10', name: '爱晚亭与湖南大学', transport: '步行', kind: 'walk', lat: 28.1821, lng: 112.9473, desc: '从书院后侧前往爱晚亭，再看东方红广场及校园早期建筑。', nav: '爱晚亭' },
-          { time: '12:40—13:50', name: '笨萝卜浏阳菜馆', transport: '地铁', kind: 'metro', lat: 28.1982, lng: 112.9788, desc: '回五一广场附近吃午饭，建议途中线上取号。', nav: '笨萝卜浏阳菜馆 蚂蚁工房店' },
-          { time: '14:00—15:35', name: '酒店午休', transport: '步行/地铁', kind: 'metro', lat: 28.1901, lng: 112.9716, desc: '洗漱、补水、充电。15:45准时出发，不再临时加景点。', nav: '全季酒店长沙国金中心橘子洲店' },
-          { time: '15:45—16:30', name: '湖南博物院', transport: '打车', kind: 'taxi', lat: 28.2134, lng: 112.9837, desc: '16:30排队；17:00—19:00优先看马王堆汉墓陈列。', nav: '湖南博物院' },
-          { time: '19:30—20:50', name: '鲁哥饭店', transport: '步行/打车', kind: 'taxi', lat: 28.2114, lng: 112.9865, desc: '酸萝卜炒肚丝、皮蛋肉泥、咸蛋黄茄子。排队久可在富兴时代就餐。', nav: '鲁哥饭店 富兴时代店' },
-          { time: '21:10—21:30', name: '返回酒店', transport: '打车', kind: 'taxi', lat: 28.1901, lng: 112.9716, desc: '回酒店休息，整理最后一天行李。', nav: '全季酒店长沙国金中心橘子洲店' }
+      day2:{
+        title:'湘江西岸由东向西，再回酒店休息后北上',stats:'酒店 → 橘子洲 → 岳麓书院/爱晚亭 → 午餐 → 酒店 → 湖南博物院 → 晚餐 → 酒店',
+        alertTitle:'湖南博物院是当天唯一硬时间',alertText:'16:30到馆排队，预约时段17:00—19:00。身份证原件和预约二维码都要带。',
+        stops:[
+          {...HOTEL,time:'06:50',mode:'walk',transport:'步行',desc:'附近吃米粉后，从湘江中路站乘2号线。'},
+          {time:'07:45',name:'橘子洲青年毛泽东艺术雕塑',lat:28.1696,lng:112.9605,mode:'bus',transport:'地铁+观光车',desc:'清晨进洲，先坐观光车去洲头，避开午间暴晒。'},
+          {time:'10:15',name:'岳麓书院',lat:28.1776,lng:112.9503,mode:'bus',transport:'地铁+步行',desc:'从橘子洲经溁湾镇换4号线到湖南大学站。'},
+          {time:'11:45',name:'爱晚亭',lat:28.1821,lng:112.9473,mode:'walk',transport:'步行',desc:'书院后侧前往爱晚亭，不继续爬山顶。'},
+          {time:'12:20',name:'麓山南路美食区',lat:28.1738,lng:112.9488,mode:'walk',transport:'步行',desc:'在大学城就近午餐，避免先回市中心再折返。'},
+          {...HOTEL,time:'14:15',mode:'bus',transport:'地铁',desc:'回酒店午休、补水、充电；15:40准时出发。'},
+          {time:'16:30',name:'湖南博物院',lat:28.2134,lng:112.9837,mode:'car',transport:'打车',desc:'17:00入馆，优先看马王堆汉墓陈列。'},
+          {time:'19:20',name:'富兴时代 / 鲁哥饭店',lat:28.2114,lng:112.9865,mode:'walk',transport:'步行',desc:'在博物院附近晚餐，按实时排队选店。'},
+          {...HOTEL,time:'21:10',mode:'car',transport:'打车',desc:'饭后直接回酒店，形成完整闭环。'}
         ],
-        foods: [
-          { title: '午餐｜笨萝卜浏阳菜馆', text: '推荐金钱蛋、酸菜炒粉皮，再选醋蒸鸡或炒肉，两人约100—160元。', tags: ['浏阳菜', '提前取号', '少点一份肉菜'] },
-          { title: '晚餐｜鲁哥饭店', text: '推荐酸萝卜炒肚丝、皮蛋肉泥、咸蛋黄茄子，两人约150—230元。', tags: ['家常湘菜', '博物院附近', '可换富兴时代'] }
+        foods:[
+          {name:'麓山南路大学城美食区',slot:'午餐省时首选',rank:'小红书热门片区',price:'¥30—80/人',review:'距离书院近，选择多、价格友好，优点是省去往返市中心。',menu:'现场选湘菜小炒、盖码饭或米粉，控制在13:20前结束。',tags:['少折返','大学城','选择多']},
+          {name:'笨萝卜浏阳菜馆',slot:'午餐品质备选',rank:'常见必吃推荐',price:'¥50—90/人',review:'性价比高、下饭菜多，但热门门店排队可能很长；只在取号时间合适时选择。',menu:'金钱蛋＋酸菜炒粉皮＋醋蒸鸡/炒肉，二选一肉菜。',tags:['浏阳菜','提前取号','偏辣']},
+          {name:'鲁哥饭店',slot:'晚餐首选',rank:'本地家常热门',price:'¥70—120/人',review:'家常湘菜口味，离博物院近；高峰期建议先在点评看排队。',menu:'酸萝卜炒肚丝＋皮蛋肉泥＋咸蛋黄茄子。',tags:['博物院附近','家常湘菜']},
+          {name:'壹盏灯',slot:'晚餐备选',rank:'平台热门',price:'¥80—130/人',review:'口味更辣、更重，不能吃辣就明确要求少辣并减少辣菜数量。',menu:'鸭掌筋＋酸包菜炒粉皮＋清淡蔬菜。',tags:['香辣','先查门店距离']},
+          {name:'茶颜悦色',slot:'奶茶',rank:'长沙经典',price:'¥15—25/人',review:'不要执着网红门店，看到排队少于20分钟的门店再买。',menu:'幽兰拿铁、声声乌龙二选一。',tags:['随缘购买','少排队']}
         ]
       },
-      day3: {
-        title: '老城漫游与返程',
-        stats: '老街慢游｜15:45前离开酒店',
-        alertTitle: '退房后将行李寄存在酒店',
-        alertText: 'G413于18:08发车；端午返程客流大，目标16:40前抵达长沙南站。',
-        stops: [
-          { time: '07:30', name: '退房并寄存行李', transport: '步行', kind: 'walk', lat: 28.1901, lng: 112.9716, desc: '确认身份证、车票信息和充电宝，轻装游览老城。', nav: '全季酒店长沙国金中心橘子洲店' },
-          { time: '07:40—08:15', name: '早餐：周记粉店', transport: '步行', kind: 'walk', lat: 28.1880, lng: 112.9767, desc: '选肉丝粉或牛肉粉，返程日不要吃得太撑。', nav: '周记粉店 县正街' },
-          { time: '08:40—09:40', name: '天心阁与古城墙', transport: '打车', kind: 'taxi', lat: 28.1815, lng: 112.9792, desc: '清晨看古城墙和园林。若大雨，直接改去长沙简牍博物馆。', nav: '天心阁' },
-          { time: '10:00—10:50', name: '太平街与贾谊故居', transport: '打车+步行', kind: 'taxi', lat: 28.1947, lng: 112.9705, desc: '看麻石街巷和老城肌理，小吃浅尝即可。', nav: '太平老街' },
-          { time: '11:15—12:10', name: '潮宗街历史文化街区', transport: '步行/打车', kind: 'taxi', lat: 28.2025, lng: 112.9708, desc: '老建筑与街巷散步；若时间不足可直接取消这一站。', nav: '潮宗街历史文化街区' },
-          { time: '12:30—13:50', name: '玉楼东五一路店', transport: '打车', kind: 'taxi', lat: 28.1988, lng: 112.9824, desc: '传统湘菜午餐，建议提前订位。两人避免同时点剁椒鱼头和多份大菜。', nav: '玉楼东 五一路店' },
-          { time: '14:00—15:10', name: 'IFS购物与伴手礼', transport: '步行', kind: 'walk', lat: 28.1932, lng: 112.9772, desc: '购买伴手礼、喝茶颜悦色，15:10必须离开。', nav: '长沙IFS国金中心' },
-          { time: '15:10—15:35', name: '酒店取行李', transport: '步行', kind: 'walk', lat: 28.1901, lng: 112.9716, desc: '最后检查身份证、手机和充电线。', nav: '全季酒店长沙国金中心橘子洲店' },
-          { time: '15:45—16:40', name: '前往长沙南站', transport: '地铁', kind: 'metro', lat: 28.1464, lng: 113.0638, desc: '湘江中路站乘2号线直达；预留安检、找检票口和节日客流时间。', nav: '长沙南站' },
-          { time: '18:08—20:21', name: '长沙南 → 广州南', transport: '高铁', kind: 'train', lat: 28.1464, lng: 113.0638, desc: 'G413返程。建议进站后再购买轻食和饮用水。', nav: '长沙南站' }
+      day3:{
+        title:'酒店出发顺时针逛老城，回酒店取行李后去车站',stats:'酒店 → 天心阁 → 太平街 → 潮宗街 → 午餐 → IFS → 酒店 → 长沙南',
+        alertTitle:'15:10必须从IFS离开',alertText:'15:35前回酒店取完行李，15:45出发去长沙南，目标16:40前进站。',
+        stops:[
+          {...HOTEL,time:'07:30',mode:'walk',transport:'步行',desc:'退房、寄存行李，轻装出发。'},
+          {time:'08:30',name:'天心阁',lat:28.1815,lng:112.9792,mode:'car',transport:'打车',desc:'清晨看古城墙；下大雨改长沙简牍博物馆。'},
+          {time:'10:00',name:'太平老街 / 贾谊故居',lat:28.1947,lng:112.9705,mode:'car',transport:'打车+步行',desc:'逛麻石街巷，免费景点带身份证。'},
+          {time:'11:10',name:'潮宗街历史文化街区',lat:28.2025,lng:112.9708,mode:'walk',transport:'步行/短途车',desc:'由南向北逛老建筑；时间紧可整段取消。'},
+          {time:'12:25',name:'玉楼东五一路店',lat:28.1988,lng:112.9824,mode:'car',transport:'打车',desc:'传统湘菜午餐，建议提前查看排队。'},
+          {time:'14:00',name:'长沙IFS',lat:28.1932,lng:112.9772,mode:'walk',transport:'步行',desc:'买伴手礼、喝奶茶，15:10离开。'},
+          {...HOTEL,time:'15:35',mode:'walk',transport:'步行',desc:'回酒店取行李，完成老城闭环。'},
+          {time:'16:40',name:'长沙南站',lat:28.1464,lng:113.0638,type:'station',mode:'bus',transport:'地铁',desc:'湘江中路站乘2号线直达；G413于18:08发车。'}
         ],
-        foods: [
-          { title: '早餐｜周记粉店', text: '原汤肉丝粉或牛肉粉，按口味加酸豆角和辣椒。', tags: ['长沙米粉', '早点去', '清爽少油'] },
-          { title: '午餐｜玉楼东', text: '推荐发丝牛百叶、麻辣子鸡、组庵豆腐；两人约220—350元。', tags: ['老字号湘菜', '建议订位', '控制菜量'] },
-          { title: '伴手礼与奶茶', text: '茶颜悦色选择排队少的门店；伴手礼可选酱板鸭、灯芯糕或辣椒酱，注意高铁携带。', tags: ['幽兰拿铁', '声声乌龙', '15:10离开IFS'] }
+        foods:[
+          {name:'周记粉店',slot:'早餐首选',rank:'老牌粉店',price:'¥15—30/人',review:'传统长沙米粉，早去翻台快；返程日建议清淡一点。',menu:'原汤肉丝粉或牛肉粉，酸豆角按需添加。',tags:['长沙米粉','早餐']},
+          {name:'肆姐粉面馆',slot:'早餐备选',rank:'游客热门',price:'¥15—35/人',review:'门店较多、选择稳定，可用点评查离酒店最近且营业的门店。',menu:'肉丝粉＋煎蛋，两人不要同时点重辣码子。',tags:['门店多','方便']},
+          {name:'玉楼东',slot:'午餐首选',rank:'湘菜老字号',price:'¥110—180/人',review:'适合体验传统湘菜，价格高于家常馆；两人控制菜量。',menu:'发丝牛百叶＋麻辣子鸡/组庵豆腐＋青菜。',tags:['老字号','建议订位']},
+          {name:'娟娟餐馆',slot:'午餐备选',rank:'本地口碑',price:'¥70—120/人',review:'老长沙家常口味，门店与排队情况先在点评确认。',menu:'铁板鹅肉＋香干＋时蔬，按当天菜单调整。',tags:['家常菜','先查排队']},
+          {name:'茶颜悦色',slot:'奶茶/伴手礼',rank:'长沙经典',price:'¥15—60/人',review:'最后一天只选排队短的门店，并预留回酒店取行李时间。',menu:'幽兰拿铁、声声乌龙；伴手礼按行李空间购买。',tags:['IFS附近','15:10截止']}
         ]
       }
     };
 
-    const transportLabels = {
-      metro: { color: '#356a8a', dash: null },
-      walk: { color: '#36765b', dash: '7 8' },
-      taxi: { color: '#b3382c', dash: null },
-      train: { color: '#d5963a', dash: '2 8' }
+    const bookings=[
+      {name:'湖南博物院',status:'已预约',statusClass:'done',date:'6月19日 17:00—19:00｜16:30到馆',note:'必须带预约人身份证原件。优先看马王堆汉墓陈列。',official:'https://www.hnmuseum.com/',copy:'湖南博物院'},
+      {name:'岳麓书院',status:'需要购票',statusClass:'need',date:'建议立即购买6月19日上午票',note:'端午客流大，通常建议提前3—7天实名购票。',official:'https://ylsy.hnu.edu.cn/',copy:'岳麓书院'},
+      {name:'橘子洲',status:'需再次确认',statusClass:'check',date:'6月16日查看端午限流和预约',note:'免费景区，节假日可能调整分时限流；同时查看观光车票。',official:'https://www.changsha.gov.cn/',copy:'岳麓山橘子洲旅游区'},
+      {name:'岳麓山景区',status:'按需预约',statusClass:'check',date:'若正式爬山，6月16日查看',note:'本攻略只到书院和爱晚亭，不上山顶；仍建议核对节日规则。',official:'https://www.changsha.gov.cn/',copy:'岳麓山橘子洲旅游区'},
+      {name:'杜甫江阁',status:'建议购票',statusClass:'check',date:'提前1—3天买6月18日夜场',note:'只看外观和湘江夜景可不买票；登阁则提前确认夜场。',official:'https://www.changsha.gov.cn/',copy:'杜甫江阁'},
+      {name:'天心阁',status:'建议确认',statusClass:'check',date:'6月19日晚查看次日余票',note:'通常可现场处理，但端午建议提前查看开放和售票状态。',official:'https://www.tianxin.gov.cn/',copy:'天心阁'},
+      {name:'长沙简牍博物馆',status:'雨天备选',statusClass:'check',date:'天气预报有雨时提前预约',note:'6月20日雨天替换天心阁/潮宗街的室外部分。',official:'http://www.chinajiandu.cn/',copy:'长沙简牍博物馆'}
+    ];
+
+    const packing={
+      '证件与预约':[
+        ['两人的身份证原件','高铁和湖南博物院必需'],['12306车票信息','确认车次、座位和检票口'],['酒店订单','入住人姓名和酒店电话'],['湖南博物院二维码','建议提前截图保存'],['岳麓书院门票/预约','确认日期与入场时段'],['橘子洲规则截图','6月16日确认后保存'],['少量现金和银行卡','手机异常时备用']
+      ],
+      '电子设备':[
+        ['手机','提前清理存储空间'],['充电宝','必须有清晰3C标识'],['充电头和充电线','两人至少两条线'],['耳机','高铁使用'],['相机/自拍杆','按需携带并充满电'],['插头转换/多口充电器','酒店两人同时充电更方便']
+      ],
+      '衣物鞋履':[
+        ['短袖上衣2—3件','长沙湿热，方便换洗'],['轻薄长裤/短裤2条','按天气选择'],['内衣和袜子3套','另带一个脏衣袋'],['睡衣','酒店使用'],['轻薄外套','高铁及室内空调偏冷'],['防滑运动鞋','橘子洲和岳麓书院步行较多'],['备用拖鞋','按个人习惯']
+      ],
+      '防晒防雨':[
+        ['折叠伞2把或大伞1把','端午前后阵雨较多'],['防晒霜','出门前涂，午后补涂'],['遮阳帽/太阳镜','橘子洲无遮挡路段'],['驱蚊液','江边和园林使用'],['小毛巾/湿巾','高温出汗时使用'],['防水鞋套或替换袜','预报大雨时携带']
+      ],
+      '洗护用品':[
+        ['牙刷牙膏','酒店用品不合适时备用'],['洁面/护肤/化妆品','分装减少重量'],['卸妆用品','按需'],['梳子和发圈','按需'],['隐形眼镜和护理液','同时带框架眼镜'],['纸巾和消毒湿巾','随身小包放一份']
+      ],
+      '药品与其他':[
+        ['常用处方药','按时服用并带余量'],['肠胃药','应对辛辣和饮食变化'],['止痛/退烧/过敏药','按个人情况携带'],['创可贴','长距离步行备用'],['水杯','景区及时补水'],['小零食','高铁及排队时补充'],['塑料袋/密封袋','雨伞、脏衣和垃圾'],['轻便双肩包','景区随身使用']
+      ]
     };
 
-    let activeDay = 'day1';
-    let map;
-    let mapLayer;
-    let markers = [];
+    const modeMap={walk:'walk',bus:'bus',car:'car'};
+    let activeDay='day1',amapMap=null,amapPromise=null,amapServices=[],amapMarkers=[],routeRenderToken=0;
+    const poiCache=new Map();
+    const $=s=>document.querySelector(s);
+    const enc=encodeURIComponent;
+    function amapPlace(name){return `https://uri.amap.com/search?keyword=${enc(name)}&city=${enc('长沙')}&view=map&callnative=1`}
+    function amapRoute(a,b){return `https://uri.amap.com/navigation?from=${a.lng},${a.lat},${enc(a.name)}&to=${b.lng},${b.lat},${enc(b.name)}&mode=${modeMap[b.mode]||'car'}&policy=1&src=changsha-trip&callnative=1`}
+    function dianping(q){return `https://www.dianping.com/search/keyword/344/0_${enc(q)}`}
+    function xhs(q){return `https://www.xiaohongshu.com/search_result?keyword=${enc('长沙 '+q)}`}
+    function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1800)}
+    async function copyText(text){try{await navigator.clipboard.writeText(text);toast(`已复制：${text}`)}catch(e){toast(`请在微信搜索：${text}`)}}
 
-    function amapSearch(name) {
-      return `https://uri.amap.com/search?keyword=${encodeURIComponent(name)}&city=${encodeURIComponent('长沙')}&view=map&callnative=1`;
+    function routePositions(stops){
+      const lngs=stops.map(s=>s.lng),lats=stops.map(s=>s.lat),minX=Math.min(...lngs),maxX=Math.max(...lngs),minY=Math.min(...lats),maxY=Math.max(...lats);
+      return stops.map(s=>({x:10+(s.lng-minX)/(maxX-minX||1)*80,y:88-(s.lat-minY)/(maxY-minY||1)*76}));
     }
-
-    function markerIcon(index) {
-      return L.divIcon({
-        className: '',
-        html: `<div class="numbered-marker"><span>${index + 1}</span></div>`,
-        iconSize: [30, 30],
-        iconAnchor: [15, 30],
-        popupAnchor: [0, -27]
+    function renderFallback(day,message){
+      const canvas=$('#routeCanvas'),pos=routePositions(day.stops),points=pos.map(p=>`${p.x},${p.y}`).join(' ');
+      if(amapMap){amapMap.destroy();amapMap=null}
+      canvas.innerHTML=`<div class="map-state error">${message||'高德地图暂时不可用，已显示路线示意'}</div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline class="route-line" points="${points}"/></svg>`+day.stops.map((s,i)=>`<button class="route-stop ${s.type||''}" style="left:${pos[i].x}%;top:${pos[i].y}%" data-place="${i}" aria-label="${s.name}">${i+1}</button><span class="route-label" style="left:${pos[i].x}%;top:${pos[i].y}%">${s.name.replace('全季酒店长沙国金中心橘子洲店','酒店')}</span>`).join('');
+      canvas.querySelectorAll('[data-place]').forEach(btn=>btn.onclick=()=>window.open(amapPlace(day.stops[Number(btn.dataset.place)].name),'_blank'));
+    }
+    function loadAmap(){
+      if(window.AMap)return Promise.resolve(window.AMap);
+      if(amapPromise)return amapPromise;
+      amapPromise=new Promise((resolve,reject)=>{
+        window._AMapSecurityConfig={securityJsCode:AMAP_SECURITY_CODE};
+        const script=document.createElement('script');
+        script.src=`https://webapi.amap.com/maps?v=2.0&key=${enc(AMAP_KEY)}`;
+        script.async=true;
+        script.onload=()=>window.AMap?resolve(window.AMap):reject(new Error('AMap未初始化'));
+        script.onerror=()=>reject(new Error('高德脚本加载失败'));
+        document.head.appendChild(script);
       });
+      return amapPromise;
     }
-
-    function initMap() {
-      const mapElement = document.getElementById('map');
-      if (!window.L) {
-        mapElement.innerHTML = '<div class="no-map">地图组件未能加载。请检查网络连接；下方时间轴和“高德导航”按钮仍可正常使用。</div>';
-        return;
+    async function ensureAmap(){
+      const AMap=await loadAmap();
+      await new Promise(resolve=>AMap.plugin(['AMap.Driving','AMap.Walking','AMap.Transfer','AMap.PlaceSearch','AMap.ToolBar','AMap.Scale'],resolve));
+      if(!amapMap){
+        const canvas=$('#routeCanvas');canvas.innerHTML='';
+        amapMap=new AMap.Map('routeCanvas',{zoom:13,center:[112.976,28.19],viewMode:'2D',resizeEnable:true});
+        amapMap.addControl(new AMap.ToolBar({position:{right:'10px',bottom:'42px'}}));
+        amapMap.addControl(new AMap.Scale());
       }
-      map = L.map('map', { zoomControl: false, scrollWheelZoom: false }).setView([28.19, 112.98], 13);
-      L.control.zoom({ position: 'bottomright' }).addTo(map);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(map);
-      renderDay(activeDay);
+      return AMap;
     }
-
-    function renderMap(day) {
-      if (!map) return;
-      if (mapLayer) mapLayer.remove();
-      mapLayer = L.layerGroup().addTo(map);
-      markers = [];
-
-      day.stops.forEach((stop, index) => {
-        const marker = L.marker([stop.lat, stop.lng], { icon: markerIcon(index) }).addTo(mapLayer);
-        marker.bindPopup(`
-          <div class="popup-time">${stop.time} · ${stop.transport}</div>
-          <div class="popup-title">${stop.name}</div>
-          <div class="popup-note">${stop.desc}</div>
-          <a class="popup-link" href="${amapSearch(stop.nav)}" target="_blank" rel="noopener">高德导航</a>
-        `);
-        markers.push(marker);
-
-        if (index > 0) {
-          const previous = day.stops[index - 1];
-          const style = transportLabels[stop.kind] || transportLabels.walk;
-          L.polyline([[previous.lat, previous.lng], [stop.lat, stop.lng]], {
-            color: style.color,
-            weight: 4,
-            opacity: .82,
-            dashArray: style.dash,
-            lineCap: 'round'
-          }).addTo(mapLayer);
-        }
+    function searchName(stop){return (stop.poi||stop.name).split(' / ')[0].split('与')[0]}
+    async function resolveStop(AMap,stop){
+      const name=searchName(stop);
+      if(poiCache.has(name))return {...stop,position:poiCache.get(name)};
+      const position=await new Promise(resolve=>{
+        const search=new AMap.PlaceSearch({city:'长沙',citylimit:true,pageSize:1});
+        search.search(name,(status,result)=>{
+          const poi=status==='complete'&&result.poiList&&result.poiList.pois&&result.poiList.pois[0];
+          if(poi&&poi.location)return resolve(poi.location);
+          AMap.convertFrom([stop.lng,stop.lat],'gps',(convertStatus,converted)=>resolve(convertStatus==='complete'&&converted.locations?converted.locations[0]:new AMap.LngLat(stop.lng,stop.lat)));
+        });
       });
-      fitActiveRoute();
-      setTimeout(() => map.invalidateSize(), 80);
+      poiCache.set(name,position);return {...stop,position};
     }
-
-    function fitActiveRoute() {
-      if (!map || !markers.length) return;
-      const group = L.featureGroup(markers);
-      map.fitBounds(group.getBounds().pad(.16), { maxZoom: 15 });
+    function clearAmap(){
+      amapServices.forEach(service=>{try{service.clear()}catch(e){}});amapServices=[];amapMarkers=[];
+      if(amapMap)amapMap.clearMap();
     }
-
-    function renderTimeline(day) {
-      const root = document.getElementById('timeline');
-      root.innerHTML = day.stops.map((stop, index) => `
-        <article class="timeline-item">
-          <div class="time">${stop.time}</div>
-          <button class="stop-button" type="button" data-stop="${index}">
-            <div class="stop-head">
-              <h3 class="stop-name">${index + 1}. ${stop.name}</h3>
-              <span class="transport ${stop.kind}">${stop.transport}</span>
-            </div>
-            <p class="stop-desc">${stop.desc}</p>
-          </button>
-        </article>
-      `).join('');
-
-      root.querySelectorAll('[data-stop]').forEach(button => {
-        button.addEventListener('click', () => {
-          const index = Number(button.dataset.stop);
-          if (map && markers[index]) {
-            document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            map.setView(markers[index].getLatLng(), 16, { animate: true });
-            markers[index].openPopup();
-          }
+    function routeDuration(mode,result){
+      const data=mode==='bus'?(result.plans&&result.plans[0]):(result.routes&&result.routes[0]);
+      if(!data)return '';
+      const seconds=Number(data.time||0),distance=Number(data.distance||0),mins=seconds?Math.max(1,Math.round(seconds/60)):0;
+      return `${mins?mins+'分钟':''}${mins&&distance?' · ':''}${distance?(distance/1000).toFixed(1)+'km':''}`;
+    }
+    function searchLeg(AMap,a,b,index){
+      return new Promise(resolve=>{
+        const common={map:amapMap,hideMarkers:true,autoFitView:false};
+        let service;
+        if(b.mode==='walk')service=new AMap.Walking(common);
+        else if(b.mode==='bus')service=new AMap.Transfer({...common,city:'长沙市',policy:AMap.TransferPolicy.LEAST_TIME});
+        else service=new AMap.Driving({...common,policy:AMap.DrivingPolicy.LEAST_TIME,showTraffic:false});
+        amapServices.push(service);
+        service.search(a.position,b.position,(status,result)=>{
+          const button=document.querySelector(`[data-leg="${index}"]`);
+          if(status==='complete'&&button){const duration=routeDuration(b.mode,result);button.textContent=`${index+1}→${index+2} ${duration||'路线已生成'}`;button.classList.add('route-ok')}
+          resolve(status==='complete');
         });
       });
     }
-
-    function renderFood(day) {
-      document.getElementById('foodGrid').innerHTML = day.foods.map(item => `
-        <article class="card food-card">
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-          <div class="food-meta">${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
-        </article>
-      `).join('');
+    async function drawAmapRoute(day){
+      const token=++routeRenderToken,canvas=$('#routeCanvas');
+      if(!amapMap)canvas.innerHTML='<div class="map-state">正在加载高德地图并规划全程…</div>';
+      try{
+        const AMap=await ensureAmap();if(token!==routeRenderToken)return;
+        clearAmap();
+        const stops=await Promise.all(day.stops.map(stop=>resolveStop(AMap,stop)));if(token!==routeRenderToken)return;
+        const info=new AMap.InfoWindow({offset:new AMap.Pixel(0,-16)});
+        amapMarkers=stops.map((stop,index)=>{
+          const marker=new AMap.Marker({position:stop.position,anchor:'center',content:`<div class="amap-number ${stop.type||''}">${index+1}</div>`,title:stop.name,zIndex:120});
+          marker.on('click',()=>{info.setContent(`<div class="amap-info"><strong>${index+1}. ${stop.name}</strong>${stop.time} · ${stop.transport}<br>${stop.desc}<div class="actions"><a class="action amap" href="${amapPlace(stop.name)}" target="_blank">打开高德</a></div></div>`);info.open(amapMap,stop.position)});
+          return marker;
+        });
+        amapMap.add(amapMarkers);
+        await Promise.all(stops.slice(1).map((stop,index)=>searchLeg(AMap,stops[index],stop,index)));
+        if(token!==routeRenderToken)return;
+        amapMap.setFitView(amapMarkers,false,[45,35,45,35],16);
+        const state=canvas.querySelector('.map-state');if(state)state.remove();
+      }catch(error){if(token===routeRenderToken)renderFallback(day,'高德地图加载失败，请检查Key类型、安全密钥或网络')}
     }
-
-    function renderDay(dayKey) {
-      activeDay = dayKey;
-      const day = days[dayKey];
-      document.getElementById('mapTitle').textContent = day.title;
-      document.getElementById('mapStats').textContent = day.stats;
-      document.getElementById('alertTitle').textContent = day.alertTitle;
-      document.getElementById('alertText').textContent = day.alertText;
-      document.querySelectorAll('.day-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.day === dayKey));
-      renderTimeline(day);
-      renderFood(day);
-      renderMap(day);
+    function renderRoute(day){
+      $('#legStrip').innerHTML=day.stops.slice(1).map((s,i)=>`<button class="leg-button" data-leg="${i}">${i+1}→${i+2} 高德路线</button>`).join('');
+      $('#legStrip').querySelectorAll('[data-leg]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.leg);window.open(amapRoute(day.stops[i],day.stops[i+1]),'_blank')});
+      drawAmapRoute(day);
     }
-
-    document.querySelectorAll('.day-tab').forEach(tab => {
-      tab.addEventListener('click', () => renderDay(tab.dataset.day));
-    });
-    document.getElementById('fitMap').addEventListener('click', fitActiveRoute);
-
-    document.querySelectorAll('[data-save]').forEach(input => {
-      const key = `changsha-trip-${input.dataset.save}`;
-      try { input.checked = localStorage.getItem(key) === '1'; } catch (error) {}
-      input.addEventListener('change', () => {
-        try { localStorage.setItem(key, input.checked ? '1' : '0'); } catch (error) {}
-      });
-    });
-
-    renderTimeline(days[activeDay]);
-    renderFood(days[activeDay]);
-    initMap();
+    function renderTimeline(day){
+      $('#timeline').innerHTML=day.stops.map((s,i)=>`<article class="timeline-item"><div class="time">${s.time}</div><div><div class="stop-head"><h3 class="stop-name">${i+1}. ${s.name}</h3><span class="transport ${s.mode==='walk'?'walk':s.mode==='car'?'taxi':s.type==='station'?'train':''}">${s.transport}</span></div><p class="stop-desc">${s.desc}</p><div class="actions"><a class="action amap" href="${amapPlace(s.name)}" target="_blank">高德地点</a>${i?`<a class="action secondary" href="${amapRoute(day.stops[i-1],s)}" target="_blank">上一站→这里</a>`:''}</div></div></article>`).join('');
+    }
+    function renderFood(day){
+      $('#foodGrid').innerHTML=day.foods.map(f=>`<article class="card food-card"><div class="food-top"><h3>${f.slot}｜${f.name}</h3><span class="rank">${f.rank}</span></div><p>${f.review}</p><div class="menu"><b>点菜建议：</b>${f.menu}<br><b>预算：</b>${f.price}</div><div class="tags">${f.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="actions"><a class="action dianping" href="${dianping(f.name)}" target="_blank">大众点评</a><a class="action xhs" href="${xhs(f.name)}" target="_blank">小红书攻略</a><a class="action amap" href="${amapPlace(f.name)}" target="_blank">高德找店</a></div></article>`).join('');
+    }
+    function renderBookings(){
+      $('#bookingGrid').innerHTML=bookings.map(b=>`<article class="card booking-card"><div class="booking-top"><h3>${b.name}</h3><span class="status ${b.statusClass}">${b.status}</span></div><p class="booking-date">${b.date}</p><p>${b.note}</p><div class="actions"><a class="action official" href="${b.official}" target="_blank">打开官方网站</a><button class="action copy" data-copy="${b.copy}">复制预约搜索词</button><a class="action amap" href="${amapPlace(b.name)}" target="_blank">高德地点</a></div></article>`).join('');
+      $('#bookingGrid').querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>copyText(btn.dataset.copy));
+    }
+    function renderPacking(){
+      $('#packGrid').innerHTML=Object.entries(packing).map(([group,items])=>`<section class="card pack-card"><div class="pack-title">${group}<span>${items.length}项</span></div><div class="checklist">${items.map(([name,note])=>{const key=`pack-${group}-${name}`;return `<div class="check-row"><input id="${enc(key)}" type="checkbox" data-pack="${enc(key)}"><label for="${enc(key)}">${name}<small>${note}</small></label></div>`}).join('')}</div></section>`).join('');
+      document.querySelectorAll('[data-pack]').forEach(input=>{const key=decodeURIComponent(input.dataset.pack);try{input.checked=localStorage.getItem(key)==='1'}catch(e){}input.onchange=()=>{try{localStorage.setItem(key,input.checked?'1':'0')}catch(e){}}});
+    }
+    function renderDay(key){activeDay=key;const day=days[key];$('#routeTitle').textContent=day.title;$('#routeStats').textContent=day.stats;$('#alertTitle').textContent=day.alertTitle;$('#alertText').textContent=day.alertText;document.querySelectorAll('.day-tab').forEach(t=>t.classList.toggle('active',t.dataset.day===key));renderRoute(day);renderTimeline(day);renderFood(day);}
+    document.querySelectorAll('.day-tab').forEach(tab=>tab.onclick=()=>renderDay(tab.dataset.day));
+    $('#sharePage').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,url:location.href})}catch(e){}}else{copyText(location.href)}};
+    renderBookings();renderPacking();renderDay(activeDay);
   </script>
 </body>
 </html>
